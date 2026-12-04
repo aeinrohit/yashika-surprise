@@ -1,0 +1,871 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Yashiii 💗</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #ff8fb1;
+  --deep: #d94e83;
+  --cream: #fff8f5;
+  --text: #71465c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #ffe0eb, #fff3ed, #eee3ff);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* FLOATING HEARTS */
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear forwards;
+  opacity: 0.65;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: .7;
+  }
+  100% {
+    transform: translateY(-115vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* MUSIC BUTTON */
+
+.music {
+  position: fixed;
+  z-index: 10;
+  top: 15px;
+  right: 15px;
+  background: rgba(255,255,255,.9);
+  padding: 11px 16px;
+  border-radius: 30px;
+  color: var(--deep);
+  box-shadow: 0 5px 18px #d77c9c33;
+  font-weight: 800;
+  border: 1px solid #fff;
+  cursor: pointer;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(92%, 650px);
+  margin: auto;
+  padding: 65px 0 25px;
+}
+
+.page {
+  display: none;
+  min-height: 75vh;
+  align-items: center;
+  justify-content: center;
+  animation: appear .65s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CARD DESIGN */
+
+.card {
+  width: 100%;
+  padding: 32px 25px;
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(190,104,139,.15);
+  backdrop-filter: blur(12px);
+}
+
+.small {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c66b91;
+  font-weight: 900;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(48px, 10vw, 76px);
+  color: var(--deep);
+  margin: 15px 0;
+}
+
+h2 {
+  font-family: 'Dancing Script', cursive;
+  color: var(--deep);
+  font-size: 43px;
+  margin: 12px 0 18px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 15px;
+  margin: 13px 0;
+}
+
+.big-heart {
+  font-size: 75px;
+  display: inline-block;
+  animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-block;
+  margin: 12px 5px 0;
+  padding: 13px 25px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #ff8fb1, #e66b9a);
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 7px 18px #e66b9a44;
+  transition: .25s;
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.btn.secondary {
+  background: white;
+  color: var(--deep);
+  border: 1px solid #ffd0df;
+  box-shadow: none;
+}
+
+/* TWO PHOTO POLAROID GALLERY */
+
+.photo-gallery {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 25px auto;
+  width: 100%;
+}
+
+.photo {
+  width: 46%;
+  max-width: 235px;
+  height: 275px;
+  object-fit: cover;
+  border: 7px solid white;
+  border-bottom: 18px solid white;
+  border-radius: 17px;
+  box-shadow: 0 8px 25px #d77c9c44;
+  display: block;
+}
+
+.photo:nth-child(1) {
+  transform: rotate(-5deg);
+}
+
+.photo:nth-child(2) {
+  transform: rotate(5deg);
+}
+
+/* QUOTES */
+
+.quote {
+  font-family: 'Dancing Script', cursive;
+  font-size: 27px;
+  color: #cf648d;
+  margin: 22px 0;
+}
+
+.french {
+  background: #fff0f5;
+  border-radius: 18px;
+  padding: 15px;
+  color: #bb6287;
+  margin: 20px 0;
+  font-style: italic;
+}
+
+/* LETTER DESIGN */
+
+.letter {
+  text-align: left;
+  background: #fffaf8;
+  border: 1px solid #ffe2e9;
+  border-radius: 20px;
+  padding: 21px;
+  margin-top: 15px;
+}
+
+.letter p {
+  margin-bottom: 17px;
+  line-height: 1.9;
+}
+
+.letter strong {
+  color: #d65387;
+}
+
+/* NAVIGATION */
+
+.progress {
+  height: 7px;
+  background: #ffe0ea;
+  border-radius: 20px;
+  margin: 20px 0 8px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#ff9ab9,#d86b9b);
+  transition: width .4s;
+}
+
+.page-number {
+  font-size: 12px;
+  color: #bb7894;
+  margin-top: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* LAST PAGE */
+
+.final-heart {
+  font-size: 90px;
+  animation: beat 1.2s infinite;
+}
+
+.footer {
+  font-size: 12px;
+  margin-top: 25px;
+  color: #bd8b9e;
+  text-align: center;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:480px) {
+  .container {
+    padding-top: 70px;
+  }
+
+  .card {
+    padding: 27px 16px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  h2 {
+    font-size: 38px;
+  }
+
+  .letter {
+    padding: 16px;
+  }
+
+  .photo-gallery {
+    gap: 10px;
+  }
+
+  .photo {
+    height: 210px;
+    width: 46%;
+    border-width: 5px;
+    border-bottom-width: 15px;
+  }
+
+  .btn {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="song" loop preload="auto">
+  <source src="song.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+  🎵 Play Music
+</button>
+
+<main class="container">
+
+<!-- PAGE 1 -->
+
+<section class="page active">
+  <div class="card">
+
+    <div class="small">
+      A tiny surprise for someone special
+    </div>
+
+    <div class="big-heart">💗</div>
+
+    <h1>Hey Yashiii!</h1>
+
+    <p>
+      Someone has made a little corner of the internet
+      just to make you smile. 🥹
+    </p>
+
+    <div class="quote">
+      "Une personne très spéciale..."
+    </div>
+
+    <p>
+      That means... a very special person. 🌷
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+      Open My Surprise 💌
+    </button>
+
+    <div class="footer">
+      Made with lots of love & little butterflies 🦋
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PAGE 2: TWO PHOTOS -->
+
+<section class="page">
+  <div class="card">
+
+    <div class="small">
+      Chapter 01 · A special person
+    </div>
+
+    <h2>It's You, Yashiii! 🌸</h2>
+
+    <div class="photo-gallery">
+
+      <img
+        src="yashika.jpg.jpeg"
+        alt="Yashika photo 1"
+        class="photo"
+        onerror="this.style.background='#ffe0eb';this.alt='Add yashika.jpg.jpeg';"
+      >
+
+      <img
+        src="yashika2.jpg.jpeg"
+        alt="Yashika photo 2"
+        class="photo"
+        onerror="this.style.background='#ffe0eb';this.alt='Add yashika2.jpg.jpeg';"
+      >
+
+    </div>
+
+    <p>
+      Some people enter our lives unexpectedly
+      and somehow make ordinary moments feel special.
+      You're one of those people. 🥹
+    </p>
+
+    <div class="french">
+      "Tu es un petit bonheur dans ma vie." 💕
+      <br>
+      <small>You are a little happiness in my life.</small>
+    </div>
+
+    <p>
+      And these little moments deserve a special place. 💗
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+      Next Page 🌷
+    </button>
+
+  </div>
+</section>
+
+
+<!-- PAGE 3: MESSAGE PART 1 -->
+
+<section class="page">
+  <div class="card">
+
+    <div class="small">
+      Chapter 02 · A little confession
+    </div>
+
+    <h2>A Letter For You 💌</h2>
+
+    <div class="letter">
+
+      <p><strong>Heyy Yashiii 🥹❤️</strong></p>
+
+      <p>
+      Pata nahi kaise aur kab tum mere liye itni special ban gayi,
+      but honestly ab tum meri life ke un logon mein se ho jinki
+      presence hi mood achha kar deti hai. Tumse baat karna,
+      tumhari baatein sunna, tumhari chhoti chhoti cheezon ko
+      notice karna aur tumhare saath time spend karna mujhe
+      genuinely bohot achha lagta hai. 🫶🏻💗
+      </p>
+
+      <p>
+      Yashi, I really want you to know ki tum mere liye sirf
+      ek normal person nahi ho. Tumhari apni ek alag importance
+      hai meri life mein. Tumse baat hoti hai toh ek alag si
+      happiness feel hoti hai, aur kabhi tumhara message aata hai
+      toh automatically face par smile aa jaati hai. Pata nahi
+      tumhe ye sab kitna samajh aata hoga, but I genuinely
+      like you a lot. 🥹🌸
+      </p>
+
+      <p>
+      Mujhe tumhari happiness bohot matter karti hai. Main chahta
+      hu tum hamesha khush raho, apne dreams achieve karo, life
+      mein jo bhi chaho woh tumhe mile aur kabhi khud ko kisi
+      bhi wajah se less important mat samajhna. Tum deserve
+      karti ho ki tumhe genuinely care kiya jaaye, tumhari baatein
+      suni jaayein aur tumhari feelings ko samjha jaaye. ❤️🫂
+      </p>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">
+      Continue Reading 💗
+    </button>
+
+  </div>
+</section>
+
+
+<!-- PAGE 4: MESSAGE PART 2 -->
+
+<section class="page">
+  <div class="card">
+
+    <div class="small">
+      Chapter 03 · More from my heart
+    </div>
+
+    <h2>Just A Few More Things 🥺</h2>
+
+    <div class="letter">
+
+      <p>
+      Aur agar kabhi tumhara mood off ho, tum upset ho ya tumhe
+      kisi se baat karne ka mann ho, toh please mujhse share kar
+      sakti ho. Tumhe har waqt happy ya perfect rehne ki zarurat
+      nahi hai. Tum jaisi ho, waise hi bohot achhi ho. Main tumhe
+      samajhne ki koshish karna chahta hu, tumhari baatein sunna
+      chahta hu aur tumhari life mein ek aisa person banna chahta
+      hu jiske saath tum comfortable feel karo. 🥺💗
+      </p>
+
+      <p>
+      I love the way tum apni baatein karti ho, tumhari little
+      habits, tumhara cute sa nature aur woh chhoti chhoti things
+      jo shayad tum khud notice bhi nahi karti. Mujhe tumhari
+      har baat perfect hone ki wajah se tum pasand nahi ho,
+      balki tum apni tarah ho, isliye pasand ho. 🌷❤️
+      </p>
+
+      <p>
+      Main tumhe kabhi kisi cheez ke liye pressure nahi dena
+      chahta. Bas itna chahta hu ki tumhe meri feelings ka pata
+      ho aur tumhe ye feel ho ki tum meri life mein genuinely
+      important ho. Tumhari smile mere liye special hai aur
+      tumhara khush rehna mere liye matter karta hai. 🫶🏻
+      </p>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">
+      One More Page 🦋
+    </button>
+
+  </div>
+</section>
+
+
+<!-- PAGE 5: MESSAGE PART 3 -->
+
+<section class="page">
+  <div class="card">
+
+    <div class="small">
+      Chapter 04 · From the heart
+    </div>
+
+    <h2>You Should Know This ❤️</h2>
+
+    <div class="letter">
+
+      <p>
+      I really like you, Yashi. Maybe main har baar perfect
+      words mein explain na kar paun ki tum mere liye kitni
+      special ho, but meri feelings genuine hain. Tumse baat
+      karna, tumhe jaan na aur tumhare saath aur achhe moments
+      create karna mujhe bohot pasand hai. 🥹❤️
+      </p>
+
+      <p>
+      Bas hamesha aise hi smile karti rehna, apna khayal rakhna
+      aur kabhi ye mat bhoolna ki tum ek bohot special aur
+      important person ho. I hope ye padhkar tumhare face par
+      ek cute si smile aaye, because honestly tumhe smile karte
+      dekhna mujhe bohot achha lagta hai. 🧿🌸
+      </p>
+
+      <p>
+      <strong>
+      You are special to me, Yashi. More than I can properly
+      explain in words. ❤️🫂✨
+      </strong>
+      </p>
+
+    </div>
+
+    <div class="quote">
+      "Je pense à toi..." 💗
+    </div>
+
+    <p>
+      <small>I'm thinking of you.</small>
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+      A Little Promise 🤞🏻
+    </button>
+
+  </div>
+</section>
+
+
+<!-- PAGE 6: PROMISE -->
+
+<section class="page">
+  <div class="card">
+
+    <div class="small">
+      Chapter 05 · A little promise
+    </div>
+
+    <div class="big-heart">🫶🏻</div>
+
+    <h2>My Little Promise</h2>
+
+    <p>
+      I promise to respect your feelings, support your dreams
+      and always be genuine with you.
+    </p>
+
+    <p>
+      I can't promise that every day will be perfect,
+      but I'll always try to bring a little happiness
+      into your ordinary days. ❤️
+    </p>
+
+    <div class="french">
+      "Je te souhaite tout le bonheur du monde."
+      <br>
+      <small>
+        I wish you all the happiness in the world. 🌷
+      </small>
+    </div>
+
+    <p>
+      Keep smiling, keep dreaming and keep being YOU.
+      Never stop believing in yourself, Yashiii. 🥹
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+      One Last Surprise 🎁
+    </button>
+
+  </div>
+</section>
+
+
+<!-- PAGE 7: FINAL -->
+
+<section class="page">
+  <div class="card">
+
+    <div class="small">
+      Just for you · Always special
+    </div>
+
+    <div class="final-heart">💖</div>
+
+    <h1>For You, Yashiii!</h1>
+
+    <p>
+      Out of all the random things that could have happened,
+      I'm really glad our paths crossed.
+    </p>
+
+    <h2>Stay Happy, Pretty Girl! 🌷</h2>
+
+    <div class="quote">
+      "Tu es précieuse."
+      <br>
+      <small style="font-size:16px;">
+        You are precious.
+      </small>
+    </div>
+
+    <p>
+      Sending you the biggest virtual hug ever! 🫂
+    </p>
+
+    <p>
+      <strong>Made with love, just for you. ❤️</strong>
+    </p>
+
+    <button class="btn" onclick="restart()">
+      Read Again ↻
+    </button>
+
+  </div>
+</section>
+
+
+<!-- PROGRESS BAR -->
+
+<div class="progress">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="page-number" id="pageNumber">
+  Page 1 of 7
+</div>
+
+<!-- PREVIOUS / NEXT BUTTONS -->
+
+<div class="navigation">
+
+  <button class="btn secondary" id="prevBtn" onclick="previousPage()" style="display:none;">
+    ← Previous
+  </button>
+
+</div>
+
+<div class="footer">
+  A little website, a lot of feelings. 💗
+</div>
+
+</main>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+const pages = document.querySelectorAll('.page');
+
+const progressBar = document.getElementById('progressBar');
+const pageNumber = document.getElementById('pageNumber');
+const prevBtn = document.getElementById('prevBtn');
+
+let currentPage = 0;
+
+function showPage(index) {
+
+  if (index < 0 || index >= pages.length) return;
+
+  pages.forEach((page, i) => {
+    page.classList.toggle('active', i === index);
+  });
+
+  currentPage = index;
+
+  progressBar.style.width =
+    ((index + 1) / pages.length * 100) + '%';
+
+  pageNumber.textContent =
+    `Page ${index + 1} of ${pages.length}`;
+
+  prevBtn.style.display =
+    index === 0 ? 'none' : 'inline-block';
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+function nextPage() {
+  if (currentPage < pages.length - 1) {
+    showPage(currentPage + 1);
+  }
+}
+
+function previousPage() {
+  if (currentPage > 0) {
+    showPage(currentPage - 1);
+  }
+}
+
+function restart() {
+  showPage(0);
+}
+
+/* BACKGROUND MUSIC */
+
+const song = document.getElementById('song');
+const musicBtn = document.getElementById('musicBtn');
+
+async function toggleMusic() {
+
+  if (song.paused) {
+
+    try {
+
+      await song.play();
+      musicBtn.textContent = '🎵 Pause Music';
+
+    } catch (error) {
+
+      musicBtn.textContent = '🎵 Tap to Play';
+
+    }
+
+  } else {
+
+    song.pause();
+    musicBtn.textContent = '🎵 Play Music';
+
+  }
+}
+
+song.addEventListener('play', () => {
+  musicBtn.textContent = '🎵 Pause Music';
+});
+
+song.addEventListener('pause', () => {
+  musicBtn.textContent = '🎵 Play Music';
+});
+
+/* FLOATING HEART ANIMATION */
+
+const heartContainer = document.getElementById('hearts');
+
+const heartSymbols = [
+  '💗',
+  '💕',
+  '💖',
+  '💘',
+  '🌸',
+  '♡',
+  '🦋'
+];
+
+function createHeart() {
+
+  const heart = document.createElement('span');
+
+  heart.className = 'heart';
+
+  heart.textContent =
+    heartSymbols[
+      Math.floor(Math.random() * heartSymbols.length)
+    ];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  heart.style.fontSize =
+    (12 + Math.random() * 20) + 'px';
+
+  heart.style.animationDuration =
+    (6 + Math.random() * 6) + 's';
+
+  heartContainer.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 13000);
+
+}
+
+setInterval(createHeart, 650);
+
+/* START WEBSITE */
+
+showPage(0);
+
+</script>
+
+</body>
+</html>
